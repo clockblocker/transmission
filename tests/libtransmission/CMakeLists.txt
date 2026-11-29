@@ -96,7 +96,8 @@ target_link_libraries(libtransmission-test
         dht::dht
         transmission::fmt-header-only
         libevent::core
-        WideInteger::WideInteger)
+        WideInteger::WideInteger
+        reflectcpp::reflectcpp)
 
 tr_setup_gtest_target(libtransmission-test "LT.")
 

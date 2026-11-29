@@ -899,6 +899,14 @@ if(RUN_CLANG_TIDY)
     endif()
 endif()
 
+include(FetchContent)
+FetchContent_Declare(
+    reflectcpp
+    GIT_REPOSITORY https://github.com/clockblocker/reflect-cpp.git
+    GIT_TAG upstream-queue-for-build-cmake
+)
+FetchContent_MakeAvailable(reflectcpp)
+
 function(tr_install_web DST_DIR)
     if(INSTALL_WEB)
         install(

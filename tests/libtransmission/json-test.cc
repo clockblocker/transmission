@@ -10,8 +10,10 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <vector>
 
 #include <gtest/gtest.h>
+#include <rfl/json.hpp>
 
 #include <libtransmission/crypto-utils.h>
 #include <libtransmission/quark.h>
@@ -306,3 +308,21 @@ INSTANTIATE_TEST_SUITE_P( //
         "da_DK.UTF-8",
         "fr_FR.UTF-8",
         "ru_RU.UTF-8"));
+
+TEST(ReflectCpp, jsonRoundTrip)
+{
+    struct TorrentSmoke
+    {
+        std::string name;
+        int peer_port{};
+        std::vector<std::string> trackers;
+    };
+
+    auto const original = TorrentSmoke{ .name = "ubuntu-iso", .peer_port = 51413, .trackers = { "udp://tracker.example:80" } };
+    auto const encoded = rfl::json::write(original);
+    auto const decoded = rfl::json::read<TorrentSmoke>(encoded);
+    ASSERT_TRUE(decoded.has_value());
+    EXPECT_EQ(decoded.value().name, original.name);
+    EXPECT_EQ(decoded.value().peer_port, original.peer_port);
+    EXPECT_EQ(decoded.value().trackers, original.trackers);
+}
